@@ -1,11 +1,13 @@
-name: Selenium CI
+name: Selenium CI - Automated Smoke Test
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   pull_request:
-    branches: [ main ]:q
-  workflow_dispatch:          # cho phép bấm chạy tay trên tab Actions
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   smoke-test:
@@ -17,27 +19,37 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK 17 and Maven cache
         uses: actions/setup-java@v6
         with:
-          distribution: temurin
           java-version: '17'
-          cache: maven            # cache thư viện Maven (~/.m2) giữa các lần chạy
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Install Google Chrome
+        run: |
+          sudo apt-get update
+          wget -q https://google.com
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+          rm google-chrome-stable_current_amd64.deb
 
       - name: Show tool versions
         run: |
+          echo "=== Java Version ==="
           java -version
-          mvn -v
+          echo "=== Maven Version ==="
+          mvn -version
+          echo "=== Google Chrome Version ==="
           google-chrome --version
 
-      - name: Run Selenium tests (smoke)
-        run: mvn -B test -DsuiteXmlFile=testng-smoke.xml -Dheadless=true
+      - name: Run Smoke Test Suite (Chrome Headless)
+        run: mvn clean test -Dsurefire.suiteXmlFiles=testng-smoke.xml -Dheadless=true
 
-      - name: Upload test reports
-        if: always()              # upload cả khi test fail để còn xem report
-        uses: actions/upload-artifact@v6
+      - name: Upload TestNG reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
-          name: selenium-reports
+          name: test-reports-and-screenshots
           path: |
             target/surefire-reports/
             screenshots/
@@ -46,4 +58,7 @@ jobs:
 
       - name: Print result
         if: always()
-        run: echo "[NOTIFY] Selenium CI finished with status ${{ job.status }} (commit ${{ github.sha }})"
+        run: |
+          echo "Job Status: ${{ job.status }}"
+          echo "Commit SHA: ${{ github.sha }}"
+          echo "Branch / Ref: ${{ github.ref_name }}"
