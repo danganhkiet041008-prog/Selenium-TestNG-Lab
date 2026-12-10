@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Bài 2: data-driven đọc dữ liệu từ file login_data.csv -->
+<suite name="CsvDataSuite" verbose="1">
+  <listeners>
+    <listener class-name="SuiteTimingListener"/>
+  </listeners>
+  <test name="LoginFromCsv">
+    <classes>
+      <class name="LoginCsvDataTest"/>
+    </classes>
+  </test>
+</suite>

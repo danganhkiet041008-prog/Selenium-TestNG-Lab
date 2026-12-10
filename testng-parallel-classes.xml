@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Bài 3: chạy SONG SONG ở mức CLASSES: mỗi class chạy trên một luồng riêng -->
+<suite name="ParallelClassesSuite" parallel="classes" thread-count="3" verbose="1">
+  <listeners>
+    <listener class-name="SuiteTimingListener"/>
+  </listeners>
+  <test name="AllTests">
+    <classes>
+      <class name="LoginTest"/>
+      <class name="ProductTest"/>
+      <class name="CartTest"/>
+    </classes>
+  </test>
+</suite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Bài 4: chạy bộ data-driven (có 1 test fail có chủ đích) và sinh Extent Report -->
+<suite name="ReportSuite" verbose="1">
+  <listeners>
+    <listener class-name="ExtentTestNGListener"/>
+    <listener class-name="SuiteTimingListener"/>
+  </listeners>
+  <test name="DataDrivenWithReport">
+    <classes>
+      <class name="LoginDataDrivenTest"/>
+      <class name="LoginCsvDataTest"/>
+    </classes>
+  </test>
+</suite>
